@@ -1,0 +1,36 @@
+{
+  "name": "copywriter-generator",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "concurrently \"npm run dev:server\" \"npm run dev:client\"",
+    "dev:client": "vite",
+    "dev:server": "cross-env PORT=3001 node server/index.js",
+    "build": "vue-tsc -b && vite build",
+    "start": "node server/index.js",
+    "pack": "npm run build && node scripts/pack.mjs",
+    "preview": "npm run build && npm start",
+    "encrypt-key": "node scripts/encrypt-key.mjs"
+  },
+  "dependencies": {
+    "cors": "^2.8.6",
+    "dotenv": "^17.4.2",
+    "express": "^5.2.1",
+    "undici": "^6.25.0",
+    "vue": "^3.5.34"
+  },
+  "devDependencies": {
+    "@types/cors": "^2.8.19",
+    "@types/express": "^5.0.6",
+    "@types/node": "^24.12.3",
+    "@vitejs/plugin-vue": "^5.2.4",
+    "@vue/tsconfig": "^0.9.1",
+    "concurrently": "^9.2.1",
+    "cross-env": "^10.1.0",
+    "typescript": "~6.0.2",
+    "vite": "^5.4.21",
+    "vite-plugin-pwa": "^1.3.0",
+    "vue-tsc": "^3.2.8"
+  }
+}
