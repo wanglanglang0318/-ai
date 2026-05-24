@@ -48,10 +48,19 @@ export function getAiConfig() {
     .map((name) => process.env[name])
     .find(Boolean)
 
+  let apiKey
+  try {
+    apiKey = rawKey ? decryptSecret(rawKey) : undefined
+  } catch {
+    apiKey = undefined
+  }
+
   return {
     provider,
     providerName: preset.name,
-    apiKey: rawKey ? decryptSecret(rawKey) : undefined,
+    apiKey,
+    rawKeySet: Boolean(rawKey),
+    keyEnvName: preset.apiKeyEnv,
     baseUrl: process.env.AI_BASE_URL || preset.baseUrl,
     model: process.env.AI_MODEL || preset.model,
     useMock: process.env.USE_MOCK === 'true',

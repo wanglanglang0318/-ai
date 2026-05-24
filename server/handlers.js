@@ -118,7 +118,19 @@ export function getHealthPayload() {
     hasKey: Boolean(config.apiKey),
     useMock: config.useMock,
     proxy: getProxyStatus(),
+    onVercel: Boolean(process.env.VERCEL),
   }
+}
+
+function getKeyErrorMessage(config) {
+  const envName = config.keyEnvName || 'API Key'
+  if (process.env.VERCEL) {
+    if (config.rawKeySet && !config.apiKey) {
+      return `Key 解密失败：Vercel 环境变量中若使用 enc: 加密 Key，需同时配置 SECRET_KEY；建议直接填明文 sk-xxx`
+    }
+    return `未配置 ${envName}。请在 Vercel → Project → Settings → Environment Variables 添加后重新部署`
+  }
+  return `未配置 ${envName}，请在 .env 中设置后重启服务`
 }
 
 export async function generateCopy(payload) {
@@ -149,9 +161,7 @@ export async function generateCopy(payload) {
   if (!config.apiKey) {
     return {
       status: 500,
-      body: {
-        error: `未配置 ${PROVIDERS[config.provider]?.apiKeyEnv || 'API Key'}，请在环境变量中设置`,
-      },
+      body: { error: getKeyErrorMessage(config) },
     }
   }
 
