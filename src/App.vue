@@ -3,12 +3,13 @@ import { ref } from 'vue'
 import InputForm from './components/InputForm.vue'
 import ResultPanel from './components/ResultPanel.vue'
 import HistoryPanel from './components/HistoryPanel.vue'
+import AboutPanel from './components/AboutPanel.vue'
 import PwaPrompt from './components/PwaPrompt.vue'
 import { generateCopy } from './lib/api'
 import { addHistoryItem, loadHistory, removeHistoryItem } from './lib/storage'
 import type { GenerateResult, HistoryItem, Style } from './types'
 
-type Tab = 'generate' | 'history'
+type Tab = 'generate' | 'history' | 'about'
 
 const activeTab = ref<Tab>('generate')
 const product = ref('')
@@ -98,7 +99,15 @@ function handleRemove(id: string) {
         :class="{ active: activeTab === 'history' }"
         @click="activeTab = 'history'"
       >
-        历史记录
+        历史
+      </button>
+      <button
+        type="button"
+        class="tab"
+        :class="{ active: activeTab === 'about' }"
+        @click="activeTab = 'about'"
+      >
+        关于
       </button>
     </nav>
 
@@ -128,11 +137,13 @@ function handleRemove(id: string) {
       </template>
 
       <HistoryPanel
-        v-else
+        v-else-if="activeTab === 'history'"
         :items="history"
         @select="openHistoryItem"
         @remove="handleRemove"
       />
+
+      <AboutPanel v-else />
     </main>
 
     <PwaPrompt />

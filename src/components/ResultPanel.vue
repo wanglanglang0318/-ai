@@ -157,6 +157,8 @@ function copyAll(items: string[], key: string) {
         </div>
       </div>
     </article>
+
+    <p class="result-footer">需要定制功能或商业合作，可联系微信：Bob11_0</p>
   </section>
 </template>
 
@@ -287,5 +289,13 @@ function copyAll(items: string[], key: string) {
 
 .copy-item .copy-btn {
   margin-top: 10px;
+}
+
+.result-footer {
+  margin: 4px 0 0;
+  text-align: center;
+  font-size: 12px;
+  color: #9ca3af;
+  line-height: 1.5;
 }
 </style>
